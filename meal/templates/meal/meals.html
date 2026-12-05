@@ -110,6 +110,16 @@
 {% endblock %}
 
 {% block scripts %}
+<!--
+    Added the app-config script to support app agnostic resource paths
+-->
+<script id="app-config" type="application/json">
+    {
+        "staticURL": "{% get_static_prefix %}",
+        "notesIconURL": "{% static 'home/images/notes20.png' %}",
+        "webIconURL": "{% static 'home/images/world-wide-web-globe20.png' %}"
+    }
+</script>
 <script src="{% static 'home/scripts/calendar.js' %}"></script>
 <script src="{% static 'home/scripts/popup.js' %}"></script>
 <script src="{% static 'home/scripts/print.js' %}"></script>

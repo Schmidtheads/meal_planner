@@ -29,10 +29,25 @@ let months = ["January", "February", "March", "April", "May", "June", "July", "A
 let monthAndYear = document.getElementById("monthAndYear");
 
 // initialize current month and year (will be adjusted in fetch_calendar)
-let currentMonth = today.getMonth;
-let currentYear = today.getFullYear;
+let currentMonth = today.getMonth();
+let currentYear = today.getFullYear();
 fetch_calendar();
 
+let appConfig = null;
+/**
+ * Gets the application configuration from the template meals.html.
+ * 
+ * @returns {Object} appConfig object containing staticURL, notesIconURL, and webIconURL
+ */
+function get_app_config() {
+    if (!appConfig) {
+        // Get the app-config element to access Django template variables
+        const configElement = document.getElementById('app-config')
+        // Parse the config element into JSON
+        appConfig = configElement ? JSON.parse(configElement.textContent) : {};
+    }
+    return appConfig;
+}
 
 function next() {
     currentYear = (currentMonth === 11) ? currentYear + 1 : currentYear;
@@ -163,7 +178,8 @@ function createDayElement(date, meal, month, year) {
         // Create div for meal notes
         if (meal_notes.length > 0) { 
             let mealNotesImg = document.createElement('img');
-            mealNotesImg.src = '/static/home/images/notes20.png';
+            const config = get_app_config();
+            mealNotesImg.src = config.notesIconURL;
             mealNotesImg.classList.add('left');
             mealNotesImg.classList.add('mealNoteIcon');
             mealNotesImg.title = wrap_text(meal_notes);
@@ -194,7 +210,8 @@ function createDayElement(date, meal, month, year) {
         //TODO: if recipe has_url add image to indicate that it is a web recipe
         if (has_url) {
             let webRecipeImg = document.createElement('img');
-            webRecipeImg.src = '/static/home/images/world-wide-web-globe20.png';
+            const config = get_app_config();
+            webRecipeImg.src = config.webIconURL;
             webRecipeImg.classList.add('left');
             // add a little padding to the right of the image so it doesn't run into the cookbook abbreviation
             webRecipeImg.style.paddingRight = '2px';  
